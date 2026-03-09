@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevNova - Solutions Numeriques</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+      <path d="M16 4L16 28" stroke="#1A1816" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 12L16 4L24 12" stroke="#C97B55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Dev<span>Nova</span>
+  </a>
+<ul class="nav-links" id="navLinks">
+    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+    <li><a href="#services" class="nav-link">Services</a></li>
+    <li><a href="#about" class="nav-link">A propos</a></li>
+    <li><a href="#contact" class="nav-cta">Contactez-moi</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Developpeur & Designer</div>
+  <h1>Propulsez votre projet avec <em>DevNova</em></h1>
+  <p class="hero-sub">Solutions numeriques sur-mesure pour entrepreneurs ambitieux. Design epure, developpement performant.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn btn-primary">Voir nos service </a>
+    <a href="#contact" class="btn btn-secondary">Parlons de votre projet</a>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header">
+    <div class="section-label">Portfolio</div>
+    <h2>Mes Realisations</h2>
+    <p class="section-desc">Decouvrez quelques-uns de mes projets recents.</p>
+  </div>
+  <div class="portfolio-grid" id="portfolioGrid"></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">Services</div>
+    <h2>Mes Services</h2>
+    <p class="section-desc">Des solutions adaptees a vos besoins.</p>
+  </div>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">X</button>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-details">
+      <div class="modal-tag">A partir de <strong id="modalPrice"></strong></div>
+      <div class="modal-tag">Delai <strong id="modalDelay"></strong></div>
+    </div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-actions">
+      <a class="btn-whatsapp" id="modalWA" href="#" target="_blank">
+        Commander via WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+<div class="about-visual">
+      <div class="about-avatar">
+        <img src="images/samuel-dago.jpeg" alt="Samuel Dago" class="avatar-img" />
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">A propos</div>
+      <h2>L'humain au coeur du projet</h2>
+      <p>Je suis <strong>SAMUEL DAGO</strong>, etudiant en MIAGE passionne par le developpement web et le design. DevNova est née de ma volonté d'offrir aux entrepreneurs et PME un service personnalise.</p>
+      <p>Mon approche : <strong>proximite, ecoute et transparence</strong>.</p>
+      <div class="values-grid">
+        <div class="value-item">
+          <div><h5>Sur-mesure</h5><p>Chaque projet est unique.</p></div>
+        </div>
+        <div class="value-item">
+          <div><h5>Rapide</h5><p>Delais respectes.</p></div>
+        </div>
+        <div class="value-item">
+          <div><h5>Disponible</h5><p>Communication directe.</p></div>
+        </div>
+        <div class="value-item">
+          <div><h5>Fiable</h5><p>Engagements tenus.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-label">Contact</div>
+    <h2>Parlons de votre projet</h2>
+    <p class="section-desc">Une question ? Un projet ? N'hesitez pas a me contacter.</p>
+  </div>
+  <div class="contact-inner">
+    <form id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Prenom</label>
+          <input type="text" id="fname" name="name" placeholder="Votre prenom" required>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email</label>
+          <input type="email" id="femail" name="email" placeholder="votre@email.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="fservice">Service souhaite</label>
+        <select id="fservice" name="service">
+          <option value="">Selectionnez un service...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fmessage">Votre message</label>
+        <textarea id="fmessage" name="message" placeholder="Decrivez votre projet..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="submitBtn">
+        <span>Envoyer le message</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dev<span>Nova</span></div>
+  <p>Solutions Numeriques - Design - Developpement</p>
+  <div class="footer-links">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#about">A propos</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-copy">2025 DevNova. By semedo .</p>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
+
